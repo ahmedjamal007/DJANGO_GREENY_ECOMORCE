@@ -7,7 +7,8 @@ from django.contrib.auth.models import User
 PRODUCT_FLAGS = (
     ('new', 'New'),
     ('sale', 'Sale'),
-    ('featured', 'Featured')
+    ('featured', 'Featured'),
+    ('sold_out', 'Sold Out'),
 )
 class Product(models.Model):
     name = models.CharField(_('Product_Name'),max_length=100)
@@ -45,6 +46,7 @@ class ProductImage(models.Model):
         return f"Image for {self.product.name}"
 
 class ProductSpecifications(models.Model):
+    product = models.OneToOneField(Product, on_delete=models.CASCADE, related_name='specifications',verbose_name=_('Product_Specifications'))
     weight = models.DecimalField(_('Product_Specifications_Weight'),max_digits=10, decimal_places=2, blank=True, null=True)
     properties = models.TextField(_('Product_Specifications_Properties'),blank=True, null=True,max_length=500)
 
