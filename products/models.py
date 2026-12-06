@@ -1,3 +1,59 @@
 from django.db import models
+from django.utils.translation import gettext as _
+from taggit.managers import TaggableManager
+from django.contrib.auth.models import User
 
 # Create your models here.
+PRODUCT_FLAGS = (
+    ('new', 'New'),
+    ('sale', 'Sale'),
+    ('featured', 'Featured')
+)
+class Product(models.Model):
+    name = models.CharField(_('Product_Name'),max_length=100)
+    description = models.TextField(_('Product_Description'),blank=True, null=True)
+    price = models.DecimalField(_('Product_Price'),max_digits=10, decimal_places=2)
+    subtitle = models.CharField(_('Product_Subtitle'),max_length=100, blank=True, null=True)
+    quantity = models.PositiveIntegerField()
+    video_url = models.URLField(_('Product_Video_URL'),blank=True, null=True)
+    tags = TaggableManager()
+    brand = models.ForeignKey('Brand', on_delete=models.CASCADE, related_name='products_brand',verbose_name=_('Product_Brand'))
+    category = models.ForeignKey('Category', on_delete=models.CASCADE, related_name='products_category',verbose_name=_('Product_Category'))
+    flag = models.CharField(_('Product_Flag'),choices=PRODUCT_FLAGS, default='new', max_length=10)
+    def __str__(self):
+        return self.name
+
+class Brand(models.Model):
+    name = models.CharField(_('Brand_Name'),max_length=100)
+    img = models.ImageField(upload_to='brands/')
+
+    def __str__(self):
+        return self.name
+
+class Category(models.Model):
+    name = models.CharField(_('Category_Name'),max_length=100)
+    img = models.ImageField(upload_to='categories/')
+
+    def __str__(self):
+        return self.name
+
+class ProductImage(models.Model):
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='images')
+    image = models.ImageField(upload_to='products/')
+
+    def __str__(self):
+        return f"Image for {self.product.name}"
+
+class ProductSpecifications(models.Model):
+    weight = models.DecimalField(_('Product_Specifications_Weight'),max_digits=10, decimal_places=2, blank=True, null=True)
+    properties = models.TextField(_('Product_Specifications_Properties'),blank=True, null=True,max_length=500)
+
+class ProductReview(models.Model):
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='Product_reviews',verbose_name=_('Product_Review'))
+    author = models.ForeignKey(User, on_delete=models.CASCADE,related_name='user_reviews',verbose_name=_('Review_Author'))
+    rating = models.PositiveIntegerField()
+    comment = models.TextField(_('Review_Comment'),blank=True, null=True)
+    created_at = models.DateTimeField(_('Review_Created_At'),auto_now_add=True)
+
+    def __str__(self):
+        return f"Review by {self.author.username} for {self.product.name}"
