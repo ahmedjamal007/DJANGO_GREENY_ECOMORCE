@@ -38,13 +38,34 @@ class Product(models.Model):
 class Brand(models.Model):
     name = models.CharField(_('Brand_Name'),max_length=100)
     img = models.ImageField(upload_to='brands/')
-
+    slug = models.SlugField(_('Brand_Slug'),unique=True)
     def __str__(self):
         return self.name
+    
+    def save(self, *args, **kwargs):
+        original_slug = self.slug
+        queryset = Brand.objects.filter(slug=self.slug).exclude(pk=self.pk)
+        counter = 1
+        while queryset.exists():
+            self.slug = f"{original_slug}-{counter}"
+            counter += 1
+            queryset = Brand.objects.filter(slug=self.slug).exclude(pk=self.pk)
+        super().save(*args, **kwargs)
 
 class Category(models.Model):
     name = models.CharField(_('Category_Name'),max_length=100)
     img = models.ImageField(upload_to='categories/')
+    slug = models.SlugField(_('Category_Slug'),unique=True)
+
+    def save(self, *args, **kwargs):
+        original_slug = self.slug
+        queryset = Category.objects.filter(slug=self.slug).exclude(pk=self.pk)
+        counter = 1
+        while queryset.exists():
+            self.slug = f"{original_slug}-{counter}"
+            counter += 1
+            queryset = Category.objects.filter(slug=self.slug).exclude(pk=self.pk)
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.name

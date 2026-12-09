@@ -15,9 +15,19 @@ class ProductAdmin(admin.ModelAdmin):
     search_fields = ('name', 'description', 'brand__name', 'category__name')
 
     inlines = [ProudctimageInline, ProductSpecificationsInline]
+    prepopulated_fields = {'slug': ('name',)}
+
+class BrandAdmin(admin.ModelAdmin):
+    list_display = ('name', 'slug')
+    prepopulated_fields = {'slug': ('name',)}
+
+class CategoryAdmin(admin.ModelAdmin):
+    list_display = ('name', 'slug')
+    prepopulated_fields = {'slug': ('name',)}
 
 admin.site.register(Product, ProductAdmin)
-admin.site.register(Category)
+admin.site.register(Category, CategoryAdmin)
 admin.site.register(ProductImage)
 admin.site.register(ProductSpecifications)
 admin.site.register(ProductReview)
+admin.site.register(Brand, BrandAdmin)
