@@ -12,6 +12,7 @@ PRODUCT_FLAGS = (
 )
 class Product(models.Model):
     name = models.CharField(_('Product_Name'),max_length=100)
+    slug = models.SlugField(_('Product_Slug'),unique=True)
     description = models.TextField(_('Product_Description'),blank=True, null=True)
     price = models.DecimalField(_('Product_Price'),max_digits=10, decimal_places=2)
     subtitle = models.CharField(_('Product_Subtitle'),max_length=100, blank=True, null=True)
@@ -23,7 +24,17 @@ class Product(models.Model):
     flag = models.CharField(_('Product_Flag'),choices=PRODUCT_FLAGS, default='new', max_length=10)
     def __str__(self):
         return self.name
-
+    
+    def save(self, *args, **kwargs):
+        original_slug = self.slug
+        queryset = Product.objects.filter(slug=self.slug).exclude(pk=self.pk)
+        counter = 1
+        while queryset.exists():
+            self.slug = f"{original_slug}-{counter}"
+            counter += 1
+            queryset = Product.objects.filter(slug=self.slug).exclude(pk=self.pk)
+        super().save(*args, **kwargs)
+    
 class Brand(models.Model):
     name = models.CharField(_('Brand_Name'),max_length=100)
     img = models.ImageField(upload_to='brands/')
