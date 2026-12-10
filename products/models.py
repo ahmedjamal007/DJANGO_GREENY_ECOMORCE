@@ -2,6 +2,8 @@ from django.db import models
 from django.utils.translation import gettext as _
 from taggit.managers import TaggableManager
 from django.contrib.auth.models import User
+from django.db.models.signals import post_delete, post_save
+from django.dispatch import receiver
 
 # Create your models here.
 PRODUCT_FLAGS = (
@@ -22,9 +24,16 @@ class Product(models.Model):
     brand = models.ForeignKey('Brand', on_delete=models.CASCADE, related_name='products_brand',verbose_name=_('Product_Brand'))
     category = models.ForeignKey('Category', on_delete=models.CASCADE, related_name='products_category',verbose_name=_('Product_Category'))
     flag = models.CharField(_('Product_Flag'),choices=PRODUCT_FLAGS, default='new', max_length=10)
+    product_image = models.ImageField(_('Product_Image'), upload_to='products/', blank=True, editable=True, null=True)
+
     def __str__(self):
         return self.name
-    
+
+    def product_get_img(self):
+        """Return the first picture in ProductImage for this product, or None."""
+        first_image = self.images.order_by('pk').first()
+        return first_image.image if first_image else None
+
     def save(self, *args, **kwargs):
         original_slug = self.slug
         queryset = Product.objects.filter(slug=self.slug).exclude(pk=self.pk)
@@ -76,6 +85,11 @@ class ProductImage(models.Model):
 
     def __str__(self):
         return f"Image for {self.product.name}"
+
+@receiver([post_save, post_delete], sender=ProductImage)
+def sync_product_image(sender, instance, **kwargs):
+    product = Product(pk=instance.product_id)
+    Product.objects.filter(pk=product.pk).update(product_image=product.product_get_img() or '')
 
 class ProductSpecifications(models.Model):
     product = models.OneToOneField(Product, on_delete=models.CASCADE, related_name='specifications',verbose_name=_('Product_Specifications'))

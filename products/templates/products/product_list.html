@@ -474,10 +474,8 @@
                                         <button class="product-wish wish">
                                             <i class="fas fa-heart"></i>
                                         </button>
-                                        <a class="product-image" href="product-video.html">
-                                    {% with first_image=product.images.first %}
-                                        {% if first_image %}<img src="{{ first_image.image.url }}" alt="product">{% endif %}
-                                    {% endwith %}
+                                        <a class="product-image" href="{% url 'products:product-detail' product.slug %}">
+                                    {% if product.product_image %}<img src="{{ product.product_image.url }}" alt="{{ product.name }}">{% endif %}
                                         </a>
                                         <div class="product-widget">
                                             <a title="Product Compare" href="compare.html" class="fas fa-random"></a>

@@ -1,26 +1,10 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block extra_css %}
-        <link rel="stylesheet" href="{% static 'css/brand-list.css' %}">
+        <link rel="stylesheet" href="{% static 'css/brand-list.css' %}">]
 {% endblock %}
 
    {% block content %}
-        <!--=====================================
-                    BANNER PART START
-        =======================================-->
-        <section class="inner-section single-banner" style="background: url({% static 'images/single-banner.jpg' %}) no-repeat center;">
-            <div class="container">
-                <h2>brand list</h2>
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="/">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">brand-list</li>
-                </ol>
-            </div>
-        </section>
-        <!--=====================================
-                    BANNER PART END
-        =======================================-->
-
         <!--=====================================
                     BRAND LIST PART START
         =======================================-->
@@ -63,7 +47,7 @@
                             </div>
                             <div class="brand-meta">
                                 <h4><a href="{% url 'products:brand-detail' brand.slug %}">{{ brand.name }}</a></h4>
-                                <p>({{brand.product_count}} items)</p>
+                                <p>({{brand.product_count   }} items)</p>
                             </div>
                         </div>
                     </div>
