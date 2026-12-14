@@ -75,7 +75,7 @@
                     <li>
                         <a class="suggest-card" href="{% url 'products:product-list' %}">
                             <img src="{{ category.img.url }}" alt="suggest">
-                            <h5>{{category.name}} <span>{{category.}} items</span></h5>
+                            <h5>{{category.name}} <span>{{category.proudct_count}} items</span></h5>
                         </a>
                     </li>
                 {% endfor %}
@@ -1870,7 +1870,7 @@
                         </div>
                         <div class="brand-meta">
                             <h4>{{ brand.name }}</h4>
-                            <p>(45 items)</p>
+                            <p>({{brand.product_count}} items)</p>
                         </div>
                     </div>
                     {% endfor %}
