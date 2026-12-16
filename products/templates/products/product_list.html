@@ -136,7 +136,11 @@
                         <div class="shop-widget-promo">
                             <a href="#"><img src="images/promo/shop/01.jpg" alt="promo"></a>
                         </div>
+                        <!--=====================================
+                            PRICE FILTER
+                        =======================================-->
                         <div class="shop-widget">
+
                             <h6 class="shop-widget-title">Filter by Price</h6>
                             <form>
                                 <div class="shop-widget-group">
@@ -149,6 +153,9 @@
                                 </button>
                             </form>
                         </div>
+                        <!--=====================================
+                            RATING FILTER
+                        =======================================-->
                         <div class="shop-widget">
                             <h6 class="shop-widget-title">Filter by Rating</h6>
                             <form>
@@ -225,45 +232,22 @@
                                 </button>
                             </form>
                         </div>
+                        <!--=====================================
+                            PRICE flag
+                        =======================================-->
                         <div class="shop-widget">
                             <h6 class="shop-widget-title">Filter by Tag</h6>
                             <form>
                                 <ul class="shop-widget-list">
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="tag1">
-                                            <label for="tag1">new items</label>
-                                        </div>
-                                        <span class="shop-widget-number">(13)</span>
-                                    </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="tag2">
-                                            <label for="tag2">sale items</label>
-                                        </div>
-                                        <span class="shop-widget-number">(28)</span>
-                                    </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="tag3">
-                                            <label for="tag3">rating items</label>
-                                        </div>
-                                        <span class="shop-widget-number">(35)</span>
-                                    </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="tag4">
-                                            <label for="tag4">feature items</label>
-                                        </div>
-                                        <span class="shop-widget-number">(47)</span>
-                                    </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="tag5">
-                                            <label for="tag5">discount items</label>
-                                        </div>
-                                        <span class="shop-widget-number">(59)</span>
-                                    </li>
+                                    {% for flag in flags %}
+                                        <li>
+                                            <div class="shop-widget-content">
+                                                <input type="checkbox" id="flag-{{ flag.flag }}" name="flag" value="{{ flag.flag }}">
+                                                <label for="flag-{{ flag.flag }}">{{ flag.flag|title }}</label>
+                                            </div>
+                                            <span class="shop-widget-number">({{ flag.flag_count }})</span>
+                                        </li>
+                                    {% endfor %}
                                 </ul>
                                 <button class="shop-widget-btn">
                                     <i class="far fa-trash-alt"></i>
@@ -276,62 +260,15 @@
                             <form>
                                 <input class="shop-widget-search" type="text" placeholder="Search...">
                                 <ul class="shop-widget-list shop-widget-scroll">
+                                    {% for brand in brands %}
                                     <li>
                                         <div class="shop-widget-content">
                                             <input type="checkbox" id="brand1">
-                                            <label for="brand1">mari gold</label>
+                                            <label for="brand1">{{brand.name}}</label>
                                         </div>
-                                        <span class="shop-widget-number">(13)</span>
+                                        <span class="shop-widget-number">({{brand.product_count}})</span>
                                     </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="brand2">
-                                            <label for="brand2">tredar</label>
-                                        </div>
-                                        <span class="shop-widget-number">(28)</span>
-                                    </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="brand3">
-                                            <label for="brand3">keya</label>
-                                        </div>
-                                        <span class="shop-widget-number">(35)</span>
-                                    </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="brand4">
-                                            <label for="brand4">diamond</label>
-                                        </div>
-                                        <span class="shop-widget-number">(47)</span>
-                                    </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="brand5">
-                                            <label for="brand5">lilly's</label>
-                                        </div>
-                                        <span class="shop-widget-number">(59)</span>
-                                    </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="brand6">
-                                            <label for="brand6">fremant</label>
-                                        </div>
-                                        <span class="shop-widget-number">(64)</span>
-                                    </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="brand7">
-                                            <label for="brand7">avocads</label>
-                                        </div>
-                                        <span class="shop-widget-number">(77)</span>
-                                    </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="brand8">
-                                            <label for="brand8">boroclas</label>
-                                        </div>
-                                        <span class="shop-widget-number">(85)</span>
-                                    </li>
+                                    {% endfor %}
                                 </ul>
                                 <button class="shop-widget-btn">
                                     <i class="far fa-trash-alt"></i>
@@ -344,90 +281,16 @@
                             <form>
                                 <input class="shop-widget-search" type="text" placeholder="Search...">
                                 <ul class="shop-widget-list shop-widget-scroll">
+                                    {% for cat in category %}
                                     <li>
                                         <div class="shop-widget-content">
                                             <input type="checkbox" id="cate1">
-                                            <label for="cate1">vegetables</label>
+                                            <label for="cate1">{{cat.name}}</label>
                                         </div>
-                                        <span class="shop-widget-number">(13)</span>
+                                        <span class="shop-widget-number">({{cat.product_count}})</span>
                                     </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="cate2">
-                                            <label for="cate2">groceries</label>
-                                        </div>
-                                        <span class="shop-widget-number">(28)</span>
-                                    </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="cate3">
-                                            <label for="cate3">fruits</label>
-                                        </div>
-                                        <span class="shop-widget-number">(35)</span>
-                                    </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="cate4">
-                                            <label for="cate4">dairy farm</label>
-                                        </div>
-                                        <span class="shop-widget-number">(47)</span>
-                                    </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="cate5">
-                                            <label for="cate5">sea foods</label>
-                                        </div>
-                                        <span class="shop-widget-number">(59)</span>
-                                    </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="cate6">
-                                            <label for="cate6">diet foods</label>
-                                        </div>
-                                        <span class="shop-widget-number">(64)</span>
-                                    </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="cate7">
-                                            <label for="cate7">dry foods</label>
-                                        </div>
-                                        <span class="shop-widget-number">(77)</span>
-                                    </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="cate8">
-                                            <label for="cate8">fast foods</label>
-                                        </div>
-                                        <span class="shop-widget-number">(85)</span>
-                                    </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="cate9">
-                                            <label for="cate9">drinks</label>
-                                        </div>
-                                        <span class="shop-widget-number">(92)</span>
-                                    </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="cate10">
-                                            <label for="cate10">coffee</label>
-                                        </div>
-                                        <span class="shop-widget-number">(21)</span>
-                                    </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="cate11">
-                                            <label for="cate11">meats</label>
-                                        </div>
-                                        <span class="shop-widget-number">(14)</span>
-                                    </li>
-                                    <li>
-                                        <div class="shop-widget-content">
-                                            <input type="checkbox" id="cate12">
-                                            <label for="cate12">fishes</label>
-                                        </div>
-                                        <span class="shop-widget-number">(56)</span>
-                                    </li>
+                                    {% endfor %}
+
                                 </ul>
                                 <button class="shop-widget-btn">
                                     <i class="far fa-trash-alt"></i>
@@ -512,31 +375,49 @@
                                 </div>
                         </div>
                          {% endfor %}
+                        </div>
+                        {% if is_paginated %}
                         <div class="row">
                             <div class="col-lg-12">
                                 <div class="bottom-paginate">
-                                    <p class="page-info">Showing 12 of 60 Results</p>
+                                    <p class="page-info">Showing {{ page_obj.start_index }}-{{ page_obj.end_index }} of {{ paginator.count }} Results</p>
                                     <ul class="pagination">
                                         <li class="page-item">
-                                            <a class="page-link" href="#">
+                                            {% if page_obj.has_previous %}
+                                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
                                                 <i class="fas fa-long-arrow-alt-left"></i>
                                             </a>
+                                            {% else %}
+                                            <span class="page-link disabled" aria-disabled="true">
+                                                <i class="fas fa-long-arrow-alt-left"></i>
+                                            </span>
+                                            {% endif %}
                                         </li>
-                                        <li class="page-item"><a class="page-link active" href="#">1</a></li>
-                                        <li class="page-item"><a class="page-link" href="#">2</a></li>
-                                        <li class="page-item"><a class="page-link" href="#">3</a></li>
-                                        <li class="page-item">...</li>
-                                        <li class="page-item"><a class="page-link" href="#">60</a></li>
+                                        {% for num in page_range %}
+                                            {% if num == page_obj.number %}
+                                            <li class="page-item"><a class="page-link active" href="?page={{ num }}" aria-current="page">{{ num }}</a></li>
+                                            {% elif num == paginator.ELLIPSIS %}
+                                            <li class="page-item">{{ num }}</li>
+                                            {% else %}
+                                            <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                                            {% endif %}
+                                        {% endfor %}
                                         <li class="page-item">
-                                            <a class="page-link" href="#">
+                                            {% if page_obj.has_next %}
+                                            <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
                                                 <i class="fas fa-long-arrow-alt-right"></i>
                                             </a>
+                                            {% else %}
+                                            <span class="page-link disabled" aria-disabled="true">
+                                                <i class="fas fa-long-arrow-alt-right"></i>
+                                            </span>
+                                            {% endif %}
                                         </li>
                                     </ul>
                                 </div>
                             </div>
                         </div>
-                    </div>
+                        {% endif %}
                 </div>
             </div>
         </section>
