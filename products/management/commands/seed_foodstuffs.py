@@ -535,9 +535,12 @@ class Command(BaseCommand):
             desc = rng.choice(DESCRIPTIONS).format(name=f"{mod} {base_name}".strip(), brand=brand_name)
             if mod in MODIFIER_LINES:
                 desc += " " + MODIFIER_LINES[mod]
+            p = p.quantize(Decimal("0.01"))
             products.append(Product(
                 slug=slug, name=name[:100], subtitle=f"{brand_name} · {pack_unit}"[:100],
-                description=desc, price=p.quantize(Decimal("0.01")),
+                description=desc, price=p,
+                # bulk_create skips save(), so set the 20% default cost here
+                cost_price=(p * Decimal("0.20")).quantize(Decimal("0.01")),
                 quantity=0 if flag == "sold_out" else rng.randint(5, 500),
                 brand=brands[brand_name], category=categories[cat_name], flag=flag,
             ))
