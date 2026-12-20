@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Products · Greeny Admin</title>
+    <link rel="icon" href="../images/favicon.png">
+    <script>(function(){var t=localStorage.getItem('greeny-admin-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;})();</script>
+    <link rel="stylesheet" href="../fonts/fontawesome/fontawesome.min.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body data-page="products">
+<div class="app">
+
+    <!--=====================================
+                SIDEBAR START
+    =======================================-->
+    <aside class="sidebar" aria-label="Admin navigation">
+        <div class="sidebar-brand">
+            <a class="wordmark" href="index.html"><span class="mark"><i class="fas fa-leaf"></i></span><span data-company-name>Greeny</span></a>
+            <span class="tag">Admin</span>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-label">Overview</div>
+            <a class="nav-link" data-page="dashboard" href="index.html"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
+            <a class="nav-link" data-page="profit" href="profit.html"><i class="fas fa-chart-line"></i>Profit analysis</a>
+
+            <div class="nav-label">Sales</div>
+            <a class="nav-link" data-page="orders" href="orders.html"><i class="fas fa-shopping-cart"></i>Orders<span class="count" id="navPending" title="Pending orders">0</span></a>
+
+            <div class="nav-label">Catalog</div>
+            <a class="nav-link" data-page="products" href="products.html"><i class="fas fa-boxes"></i>Products</a>
+            <a class="nav-link" data-page="product-form" href="product-form.html"><i class="fas fa-plus-circle"></i>Add product</a>
+            <a class="nav-link" data-page="low-stock" href="products.html?stock=low"><i class="fas fa-exclamation-triangle"></i>Low stock<span class="count" id="navLow" title="Low stock products">0</span></a>
+
+            <div class="nav-label">Users &amp; access</div>
+            <a class="nav-link" data-page="users" href="users.html"><i class="fas fa-users"></i>Users</a>
+            <a class="nav-link" data-page="roles" href="roles.html"><i class="fas fa-user-shield"></i>Roles &amp; permissions</a>
+
+            <div class="nav-label">Settings</div>
+            <a class="nav-link" data-page="company" href="company.html"><i class="fas fa-building"></i>Company info</a>
+        </nav>
+        <div class="sidebar-foot">
+            <a href="../index.html"><i class="fas fa-store"></i>View storefront<i class="fas fa-external-link-alt" style="margin-left:auto;font-size:11px"></i></a>
+        </div>
+    </aside>
+    <div class="scrim"></div>
+    <!--=====================================
+                SIDEBAR END
+    =======================================-->
+
+    <div class="main">
+        <!--=====================================
+                    TOPBAR START
+        =======================================-->
+        <header class="topbar">
+            <button class="icon-btn menu-btn" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+            <form class="topbar-search" id="globalSearch" role="search">
+                <i class="fas fa-search"></i>
+                <input class="input" name="q" type="search" placeholder="Search orders by code or customer…" aria-label="Search orders">
+            </form>
+            <div class="topbar-actions">
+                <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+                <div class="dropdown">
+                    <button class="icon-btn" data-dropdown-toggle aria-label="Notifications" aria-expanded="false"><i class="far fa-bell"></i><span class="dot" id="notifDot" hidden>0</span></button>
+                    <div class="dropdown-menu notif-menu">
+                        <div class="head"><b>Notifications</b><a href="orders.html?status=pending">Pending orders</a></div>
+                        <ul class="list" id="notifList"></ul>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="user-chip" data-dropdown-toggle aria-expanded="false">
+                        <span class="avatar" data-me-initials>SA</span>
+                        <span class="who"><b data-me-name>Store Admin</b><span>Superuser</span></span>
+                        <i class="fas fa-chevron-down subtle" style="font-size:11px"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="head">Signed in as admin</div>
+                        <a href="users.html"><i class="fas fa-user"></i>My account</a>
+                        <a href="company.html"><i class="fas fa-cog"></i>Company settings</a>
+                        <button id="resetData"><i class="fas fa-undo"></i>Reset demo data</button>
+                        <div class="sep"></div>
+                        <a href="../login.html"><i class="fas fa-sign-out-alt"></i>Log out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!--=====================================
+                    TOPBAR END
+        =======================================-->
+
+        <main class="content">
+            <div class="page-head">
+                <div>
+                    <h1 id="pageTitle">Products</h1>
+                    <p id="pageSub">Manage your catalog, prices, stock and product images.</p>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-outline" id="exportCsv"><i class="fas fa-download"></i>Export CSV</button>
+                    <a class="btn btn-primary" href="product-form.html"><i class="fas fa-plus"></i>Add product</a>
+                </div>
+            </div>
+
+            <section class="stat-grid kpi-4" id="productStats" aria-label="Catalog figures"></section>
+
+            <section class="card">
+                <div class="toolbar">
+                    <div class="search-input"><i class="fas fa-search"></i><input class="input" id="q" type="search" placeholder="Search name, slug or tag…" aria-label="Search products"></div>
+                    <select class="select" id="category" aria-label="Category"><option value="">All categories</option></select>
+                    <select class="select" id="brand" aria-label="Brand"><option value="">All brands</option></select>
+                    <select class="select" id="flag" aria-label="Flag">
+                        <option value="">All flags</option>
+                        <option value="new">New</option>
+                        <option value="sale">Sale</option>
+                        <option value="featured">Featured</option>
+                        <option value="sold_out">Sold out</option>
+                    </select>
+                    <select class="select" id="stock" aria-label="Stock level">
+                        <option value="">Any stock level</option>
+                        <option value="in">In stock</option>
+                        <option value="low">Low stock (incl. out)</option>
+                        <option value="out">Out of stock</option>
+                    </select>
+                    <div class="spacer"></div>
+                    <select class="select" id="sort" aria-label="Sort products">
+                        <option value="new">Newest first</option>
+                        <option value="name">Name A–Z</option>
+                        <option value="price_high">Price: high to low</option>
+                        <option value="price_low">Price: low to high</option>
+                        <option value="stock_low">Stock: low to high</option>
+                        <option value="margin_low">Margin: low to high</option>
+                    </select>
+                </div>
+                <div class="bulk-bar" id="bulkBar">
+                    <b><span id="bulkCount">0</span> selected</b>
+                    <select class="select sm" id="bulkFlag" style="width:auto" aria-label="New flag">
+                        <option value="">Set flag to…</option>
+                        <option value="new">New</option>
+                        <option value="sale">Sale</option>
+                        <option value="featured">Featured</option>
+                        <option value="sold_out">Sold out</option>
+                    </select>
+                    <button class="btn btn-primary btn-sm" id="bulkApply">Apply</button>
+                    <button class="btn btn-danger-ghost btn-sm" id="bulkDelete"><i class="fas fa-trash-alt"></i>Delete</button>
+                </div>
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th style="width:36px"><label class="check"><input type="checkbox" id="checkAll" aria-label="Select all on this page"></label></th>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Brand</th>
+                                <th class="num">Price</th>
+                                <th class="num">Margin</th>
+                                <th class="num">Stock</th>
+                                <th>Flag</th>
+                                <th class="c">Images</th>
+                                <th class="text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+                <div class="card-foot"><span class="page-info"></span><div class="pagination" id="pager"></div></div>
+            </section>
+
+            <!-- QUICK STOCK MODAL -->
+            <dialog class="modal sm" id="stockModal">
+                <form id="stockForm">
+                    <div class="modal-head"><h3>Update stock</h3><button type="button" class="icon-btn" data-close aria-label="Close"><i class="fas fa-times"></i></button></div>
+                    <div class="modal-body" style="display:flex;flex-direction:column;gap:14px">
+                        <div class="cell-main"><img class="thumb" id="stockImg" src="" alt=""><div><div class="t" id="stockName"></div><div class="s" id="stockNow"></div></div></div>
+                        <div class="field">
+                            <label for="stockQty">Quantity in stock</label>
+                            <input class="input" id="stockQty" name="quantity" type="number" min="0" required>
+                            <span class="error"></span>
+                        </div>
+                    </div>
+                    <div class="modal-foot">
+                        <button type="button" class="btn btn-outline" data-close>Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </form>
+            </dialog>
+        </main>
+    </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/products.js"></script>
+</body>
+</html>

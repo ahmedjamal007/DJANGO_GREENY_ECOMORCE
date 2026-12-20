@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Order details · Greeny Admin</title>
+    <link rel="icon" href="../images/favicon.png">
+    <script>(function(){var t=localStorage.getItem('greeny-admin-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;})();</script>
+    <link rel="stylesheet" href="../fonts/fontawesome/fontawesome.min.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body data-page="orders">
+<div class="app">
+
+    <!--=====================================
+                SIDEBAR START
+    =======================================-->
+    <aside class="sidebar" aria-label="Admin navigation">
+        <div class="sidebar-brand">
+            <a class="wordmark" href="index.html"><span class="mark"><i class="fas fa-leaf"></i></span><span data-company-name>Greeny</span></a>
+            <span class="tag">Admin</span>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-label">Overview</div>
+            <a class="nav-link" data-page="dashboard" href="index.html"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
+            <a class="nav-link" data-page="profit" href="profit.html"><i class="fas fa-chart-line"></i>Profit analysis</a>
+
+            <div class="nav-label">Sales</div>
+            <a class="nav-link" data-page="orders" href="orders.html"><i class="fas fa-shopping-cart"></i>Orders<span class="count" id="navPending" title="Pending orders">0</span></a>
+
+            <div class="nav-label">Catalog</div>
+            <a class="nav-link" data-page="products" href="products.html"><i class="fas fa-boxes"></i>Products</a>
+            <a class="nav-link" data-page="product-form" href="product-form.html"><i class="fas fa-plus-circle"></i>Add product</a>
+            <a class="nav-link" data-page="low-stock" href="products.html?stock=low"><i class="fas fa-exclamation-triangle"></i>Low stock<span class="count" id="navLow" title="Low stock products">0</span></a>
+
+            <div class="nav-label">Users &amp; access</div>
+            <a class="nav-link" data-page="users" href="users.html"><i class="fas fa-users"></i>Users</a>
+            <a class="nav-link" data-page="roles" href="roles.html"><i class="fas fa-user-shield"></i>Roles &amp; permissions</a>
+
+            <div class="nav-label">Settings</div>
+            <a class="nav-link" data-page="company" href="company.html"><i class="fas fa-building"></i>Company info</a>
+        </nav>
+        <div class="sidebar-foot">
+            <a href="../index.html"><i class="fas fa-store"></i>View storefront<i class="fas fa-external-link-alt" style="margin-left:auto;font-size:11px"></i></a>
+        </div>
+    </aside>
+    <div class="scrim"></div>
+    <!--=====================================
+                SIDEBAR END
+    =======================================-->
+
+    <div class="main">
+        <!--=====================================
+                    TOPBAR START
+        =======================================-->
+        <header class="topbar">
+            <button class="icon-btn menu-btn" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+            <form class="topbar-search" id="globalSearch" role="search">
+                <i class="fas fa-search"></i>
+                <input class="input" name="q" type="search" placeholder="Search orders by code or customer…" aria-label="Search orders">
+            </form>
+            <div class="topbar-actions">
+                <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+                <div class="dropdown">
+                    <button class="icon-btn" data-dropdown-toggle aria-label="Notifications" aria-expanded="false"><i class="far fa-bell"></i><span class="dot" id="notifDot" hidden>0</span></button>
+                    <div class="dropdown-menu notif-menu">
+                        <div class="head"><b>Notifications</b><a href="orders.html?status=pending">Pending orders</a></div>
+                        <ul class="list" id="notifList"></ul>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="user-chip" data-dropdown-toggle aria-expanded="false">
+                        <span class="avatar" data-me-initials>SA</span>
+                        <span class="who"><b data-me-name>Store Admin</b><span>Superuser</span></span>
+                        <i class="fas fa-chevron-down subtle" style="font-size:11px"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="head">Signed in as admin</div>
+                        <a href="users.html"><i class="fas fa-user"></i>My account</a>
+                        <a href="company.html"><i class="fas fa-cog"></i>Company settings</a>
+                        <button id="resetData"><i class="fas fa-undo"></i>Reset demo data</button>
+                        <div class="sep"></div>
+                        <a href="../login.html"><i class="fas fa-sign-out-alt"></i>Log out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!--=====================================
+                    TOPBAR END
+        =======================================-->
+
+        <main class="content">
+            <div class="page-head">
+                <div>
+                    <div class="breadcrumb no-print"><a href="orders.html">Orders</a> / <span id="crumb"></span></div>
+                    <h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span id="orderCode">Order</span> <span id="orderStatus"></span> <span id="orderPaid"></span></h1>
+                    <p id="orderMeta"></p>
+                </div>
+                <div class="actions no-print">
+                    <button class="btn btn-outline" onclick="window.print()"><i class="fas fa-print"></i>Print invoice</button>
+                    <button class="btn btn-danger-ghost" id="deleteOrder"><i class="far fa-trash-alt"></i>Delete</button>
+                </div>
+            </div>
+
+            <div id="notFound" class="card hidden"><div class="empty"><i class="fas fa-search"></i>This order doesn't exist. <a href="orders.html">Back to orders</a></div></div>
+
+            <div class="grid grid-main-side" id="orderBody">
+                <div>
+                    <section class="card">
+                        <div class="card-head"><div><h2>Items</h2><div class="sub" id="itemsSub"></div></div></div>
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead><tr><th>Product</th><th class="num">Unit price</th><th class="num">Unit cost</th><th class="num">Qty</th><th class="num">Line total</th><th class="num">Line profit</th></tr></thead>
+                                <tbody id="itemRows"></tbody>
+                            </table>
+                        </div>
+                        <div class="card-body" style="border-top:1px solid var(--border);display:flex;justify-content:flex-end">
+                            <div class="summary-lines" style="width:min(320px,100%)" id="totals"></div>
+                        </div>
+                    </section>
+
+                    <section class="card">
+                        <div class="card-head"><h2>Status history</h2></div>
+                        <div class="card-body"><ul class="timeline" id="timeline"></ul></div>
+                    </section>
+                </div>
+
+                <div>
+                    <section class="card no-print">
+                        <div class="card-head"><h2>Manage order</h2></div>
+                        <form class="card-body" id="manageForm" style="display:flex;flex-direction:column;gap:16px">
+                            <div class="field">
+                                <label for="mStatus">Status</label>
+                                <select class="select" id="mStatus" name="status">
+                                    <option value="pending">Pending</option>
+                                    <option value="processing">Processing</option>
+                                    <option value="shipped">Shipped</option>
+                                    <option value="delivered">Delivered</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                                <span class="hint">Cancelling returns items to stock; reopening takes them out again.</span>
+                            </div>
+                            <div class="field">
+                                <label for="mPayment">Payment method</label>
+                                <select class="select" id="mPayment" name="payment_method">
+                                    <option value="cash">Cash on delivery</option>
+                                    <option value="card">Card</option>
+                                    <option value="wallet">Wallet</option>
+                                </select>
+                            </div>
+                            <label class="switch"><input type="checkbox" name="is_paid"><span class="track"></span><span class="txt"><b>Payment received</b><span>Order is paid</span></span></label>
+                            <div class="field"><label for="mNotes">Internal notes</label><textarea class="textarea" id="mNotes" name="notes" style="min-height:72px"></textarea></div>
+                            <button class="btn btn-primary" type="submit"><i class="fas fa-check"></i>Save changes</button>
+                        </form>
+                    </section>
+
+                    <section class="card">
+                        <div class="card-head"><h2>Customer</h2><a class="btn btn-ghost btn-sm no-print" id="customerLink" href="users.html">Profile</a></div>
+                        <div class="card-body">
+                            <div class="cell-main" style="margin-bottom:16px"><span class="avatar lg" id="custAvatar"></span><div><div class="t" id="custName"></div><div class="s" id="custOrders"></div></div></div>
+                            <dl class="kv" id="custInfo"></dl>
+                        </div>
+                    </section>
+
+                    <section class="card">
+                        <div class="card-head"><h2>Shipping</h2></div>
+                        <div class="card-body"><dl class="kv" id="shipInfo"></dl></div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/order-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Product · Greeny Admin</title>
+    <link rel="icon" href="../images/favicon.png">
+    <script>(function(){var t=localStorage.getItem('greeny-admin-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;})();</script>
+    <link rel="stylesheet" href="../fonts/fontawesome/fontawesome.min.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body data-page="product-form">
+<div class="app">
+
+    <!--=====================================
+                SIDEBAR START
+    =======================================-->
+    <aside class="sidebar" aria-label="Admin navigation">
+        <div class="sidebar-brand">
+            <a class="wordmark" href="index.html"><span class="mark"><i class="fas fa-leaf"></i></span><span data-company-name>Greeny</span></a>
+            <span class="tag">Admin</span>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-label">Overview</div>
+            <a class="nav-link" data-page="dashboard" href="index.html"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
+            <a class="nav-link" data-page="profit" href="profit.html"><i class="fas fa-chart-line"></i>Profit analysis</a>
+
+            <div class="nav-label">Sales</div>
+            <a class="nav-link" data-page="orders" href="orders.html"><i class="fas fa-shopping-cart"></i>Orders<span class="count" id="navPending" title="Pending orders">0</span></a>
+
+            <div class="nav-label">Catalog</div>
+            <a class="nav-link" data-page="products" href="products.html"><i class="fas fa-boxes"></i>Products</a>
+            <a class="nav-link" data-page="product-form" href="product-form.html"><i class="fas fa-plus-circle"></i>Add product</a>
+            <a class="nav-link" data-page="low-stock" href="products.html?stock=low"><i class="fas fa-exclamation-triangle"></i>Low stock<span class="count" id="navLow" title="Low stock products">0</span></a>
+
+            <div class="nav-label">Users &amp; access</div>
+            <a class="nav-link" data-page="users" href="users.html"><i class="fas fa-users"></i>Users</a>
+            <a class="nav-link" data-page="roles" href="roles.html"><i class="fas fa-user-shield"></i>Roles &amp; permissions</a>
+
+            <div class="nav-label">Settings</div>
+            <a class="nav-link" data-page="company" href="company.html"><i class="fas fa-building"></i>Company info</a>
+        </nav>
+        <div class="sidebar-foot">
+            <a href="../index.html"><i class="fas fa-store"></i>View storefront<i class="fas fa-external-link-alt" style="margin-left:auto;font-size:11px"></i></a>
+        </div>
+    </aside>
+    <div class="scrim"></div>
+    <!--=====================================
+                SIDEBAR END
+    =======================================-->
+
+    <div class="main">
+        <!--=====================================
+                    TOPBAR START
+        =======================================-->
+        <header class="topbar">
+            <button class="icon-btn menu-btn" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+            <form class="topbar-search" id="globalSearch" role="search">
+                <i class="fas fa-search"></i>
+                <input class="input" name="q" type="search" placeholder="Search orders by code or customer…" aria-label="Search orders">
+            </form>
+            <div class="topbar-actions">
+                <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+                <div class="dropdown">
+                    <button class="icon-btn" data-dropdown-toggle aria-label="Notifications" aria-expanded="false"><i class="far fa-bell"></i><span class="dot" id="notifDot" hidden>0</span></button>
+                    <div class="dropdown-menu notif-menu">
+                        <div class="head"><b>Notifications</b><a href="orders.html?status=pending">Pending orders</a></div>
+                        <ul class="list" id="notifList"></ul>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="user-chip" data-dropdown-toggle aria-expanded="false">
+                        <span class="avatar" data-me-initials>SA</span>
+                        <span class="who"><b data-me-name>Store Admin</b><span>Superuser</span></span>
+                        <i class="fas fa-chevron-down subtle" style="font-size:11px"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="head">Signed in as admin</div>
+                        <a href="users.html"><i class="fas fa-user"></i>My account</a>
+                        <a href="company.html"><i class="fas fa-cog"></i>Company settings</a>
+                        <button id="resetData"><i class="fas fa-undo"></i>Reset demo data</button>
+                        <div class="sep"></div>
+                        <a href="../login.html"><i class="fas fa-sign-out-alt"></i>Log out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!--=====================================
+                    TOPBAR END
+        =======================================-->
+
+        <main class="content">
+            <div class="page-head">
+                <div>
+                    <div class="breadcrumb"><a href="products.html">Products</a> / <span id="crumb">Add product</span></div>
+                    <h1 id="formTitle">Add product</h1>
+                    <p id="formSub">Fill in the details below. Fields marked <span class="req">*</span> are required.</p>
+                </div>
+                <div class="actions">
+                    <a class="btn btn-outline" href="products.html">Cancel</a>
+                </div>
+            </div>
+
+            <form id="productForm" novalidate>
+                <div class="grid grid-main-side">
+                    <div>
+                        <!-- BASIC INFO -->
+                        <section class="card">
+                            <div class="card-head"><h2>Basic information</h2></div>
+                            <div class="card-body form-grid">
+                                <div class="field span-2">
+                                    <label for="name">Product name <span class="req">*</span></label>
+                                    <input class="input" id="name" name="name" maxlength="100" required placeholder="e.g. Organic Carrots">
+                                    <span class="error"></span>
+                                </div>
+                                <div class="field span-2">
+                                    <label for="slug">Slug</label>
+                                    <div class="input-group"><span class="addon">/products/</span><input class="input" id="slug" name="slug" placeholder="organic-carrots"></div>
+                                    <span class="hint">Generated from the name. Must be unique; a number is added if it's taken.</span>
+                                </div>
+                                <div class="field span-2">
+                                    <label for="subtitle">Subtitle</label>
+                                    <input class="input" id="subtitle" name="subtitle" maxlength="100" placeholder="Short line shown under the name">
+                                </div>
+                                <div class="field span-2">
+                                    <label for="description">Description</label>
+                                    <textarea class="textarea" id="description" name="description" rows="5" placeholder="Describe the product, origin, taste, storage…"></textarea>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- MEDIA -->
+                        <section class="card">
+                            <div class="card-head">
+                                <div><h2>Product images</h2><div class="sub">The first image is the main image shown in the store. Hover an image to set it as main or remove it.</div></div>
+                                <span class="badge outline" id="imgCount">0 images</span>
+                            </div>
+                            <div class="card-body">
+                                <label class="dropzone" id="dropzone" for="imageInput">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <div><b>Click to upload</b> or drag and drop images here</div>
+                                    <div class="subtle" style="font-size:12.5px;margin-top:4px">JPG, PNG or WEBP · several at once · resized to 640px</div>
+                                </label>
+                                <input type="file" id="imageInput" accept="image/*" multiple class="sr-only">
+                                <div class="gallery" id="gallery"></div>
+                                <div class="field" style="margin-top:18px">
+                                    <label for="video_url">Video URL</label>
+                                    <input class="input" id="video_url" name="video_url" type="url" placeholder="https://youtube.com/watch?v=…">
+                                    <span class="error"></span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- PRICING -->
+                        <section class="card">
+                            <div class="card-head"><h2>Pricing</h2></div>
+                            <div class="card-body">
+                                <div class="form-grid">
+                                    <div class="field">
+                                        <label for="price">Price <span class="req">*</span></label>
+                                        <div class="input-group"><span class="addon">$</span><input class="input" id="price" name="price" type="number" min="0" step="0.01" required placeholder="0.00"></div>
+                                        <span class="error"></span>
+                                    </div>
+                                    <div class="field">
+                                        <label for="cost_price">Cost price</label>
+                                        <div class="input-group"><span class="addon">$</span><input class="input" id="cost_price" name="cost_price" type="number" min="0" step="0.01" placeholder="Auto: 20% of price"></div>
+                                        <span class="hint">Leave empty to default to 20% of the price.</span>
+                                        <span class="error"></span>
+                                    </div>
+                                </div>
+                                <div class="margin-preview" style="margin-top:16px" id="marginPreview"></div>
+                            </div>
+                        </section>
+
+                        <!-- SPECIFICATIONS -->
+                        <section class="card">
+                            <div class="card-head"><h2>Specifications</h2></div>
+                            <div class="card-body form-grid">
+                                <div class="field">
+                                    <label for="weight">Weight (kg)</label>
+                                    <input class="input" id="weight" name="weight" type="number" min="0" step="0.01" placeholder="0.00">
+                                </div>
+                                <div class="field span-2">
+                                    <label for="properties">Properties</label>
+                                    <textarea class="textarea" id="properties" name="properties" maxlength="500" rows="3" placeholder="Storage, ingredients, allergens…"></textarea>
+                                    <span class="hint"><span id="propCount">0</span>/500 characters</span>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div>
+                        <!-- ORGANIZATION -->
+                        <section class="card">
+                            <div class="card-head"><h2>Organization</h2></div>
+                            <div class="card-body" style="display:flex;flex-direction:column;gap:16px">
+                                <div class="field">
+                                    <label for="flag">Flag</label>
+                                    <select class="select" id="flag" name="flag">
+                                        <option value="new">New</option>
+                                        <option value="sale">Sale</option>
+                                        <option value="featured">Featured</option>
+                                        <option value="sold_out">Sold out</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label for="category_id">Category <span class="req">*</span></label>
+                                    <select class="select" id="category_id" name="category_id" required><option value="">Select a category…</option></select>
+                                    <span class="error"></span>
+                                </div>
+                                <div class="field">
+                                    <label for="brand_id">Brand <span class="req">*</span></label>
+                                    <select class="select" id="brand_id" name="brand_id" required><option value="">Select a brand…</option></select>
+                                    <span class="error"></span>
+                                </div>
+                                <div class="field">
+                                    <label for="tagInput">Tags</label>
+                                    <input class="input" id="tagInput" placeholder="Type a tag and press Enter">
+                                    <div id="tags" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- INVENTORY -->
+                        <section class="card" id="inventory">
+                            <div class="card-head"><h2>Inventory</h2><span id="stockBadge"></span></div>
+                            <div class="card-body" style="display:flex;flex-direction:column;gap:12px">
+                                <div class="field">
+                                    <label for="quantity">Quantity in stock <span class="req">*</span></label>
+                                    <input class="input" id="quantity" name="quantity" type="number" min="0" step="1" required placeholder="0">
+                                    <span class="error"></span>
+                                    <span class="hint">You'll get a low-stock alert at <span data-threshold></span> units or fewer.</span>
+                                </div>
+                                <div class="seg" role="group" aria-label="Quick stock adjust">
+                                    <button type="button" data-adj="-10">−10</button>
+                                    <button type="button" data-adj="-1">−1</button>
+                                    <button type="button" data-adj="1">+1</button>
+                                    <button type="button" data-adj="10">+10</button>
+                                    <button type="button" data-adj="50">+50</button>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- SALES SUMMARY (edit only) -->
+                        <section class="card hidden" id="salesSummary">
+                            <div class="card-head"><h2>Sales (all time)</h2></div>
+                            <div class="card-body"><dl class="kv" id="salesKv"></dl></div>
+                        </section>
+                    </div>
+                </div>
+
+                <div class="sticky-actions">
+                    <button type="button" class="btn btn-danger-ghost hidden" id="deleteBtn" style="margin-right:auto"><i class="far fa-trash-alt"></i>Delete product</button>
+                    <a class="btn btn-outline" href="products.html">Cancel</a>
+                    <button type="submit" class="btn btn-outline" name="action" value="continue">Save &amp; keep editing</button>
+                    <button type="submit" class="btn btn-primary" name="action" value="save"><i class="fas fa-check"></i><span id="saveLabel">Create product</span></button>
+                </div>
+            </form>
+        </main>
+    </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/product-form.js"></script>
+</body>
+</html>
