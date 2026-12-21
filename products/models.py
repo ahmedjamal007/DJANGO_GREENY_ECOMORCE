@@ -8,6 +8,7 @@ from decimal import Decimal
 from django.db.models.aggregates import Sum
 from django.db.models import F
 # Create your models here.
+
 PRODUCT_FLAGS = (
     ('new', 'New'),
     ('sale', 'Sale'),

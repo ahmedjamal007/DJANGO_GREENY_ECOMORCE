@@ -59,7 +59,8 @@ def download_fake_image(width=400, height=400, save_path=None):
     return url, img
 
 
-# Use brands and categories that actually exist in the database
+# use the existing Brand and Category models to get random IDs for the products
+
 Brand = Product._meta.get_field("brand").related_model
 Category = Product._meta.get_field("category").related_model
 brand_ids = list(Brand.objects.values_list("id", flat=True))
