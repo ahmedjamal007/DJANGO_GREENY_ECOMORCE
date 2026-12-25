@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="x-apple-disable-message-reformatting">
+    <title>Activate your {{ site_name }} account</title>
+    <style>
+        /* Only used by clients that support <style>; everything important is inlined below. */
+        @media only screen and (max-width: 620px) {
+            .container { width: 100% !important; }
+            .px { padding-left: 24px !important; padding-right: 24px !important; }
+            .code { font-size: 30px !important; letter-spacing: 6px !important; }
+        }
+    </style>
+</head>
+<body style="margin:0; padding:0; background-color:#f3f6f4; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;">
+
+    <!-- Preheader: the preview line shown in the inbox list -->
+    <div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#f3f6f4;">
+        Your {{ site_name }} activation code is {{ code }}.
+    </div>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f6f4;">
+        <tr>
+            <td align="center" style="padding:32px 12px;">
+
+                <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px; max-width:600px; background-color:#ffffff; border-radius:8px; overflow:hidden;">
+
+                    <!-- Header -->
+                    <tr>
+                        <td align="center" style="background-color:#119744; padding:28px 24px;">
+                            <span style="font-family:Arial, Helvetica, sans-serif; font-size:26px; font-weight:bold; color:#ffffff; letter-spacing:1px;">
+                                {{ site_name }}
+                            </span>
+                        </td>
+                    </tr>
+
+                    <!-- Body -->
+                    <tr>
+                        <td class="px" style="padding:40px 48px 16px 48px; font-family:Arial, Helvetica, sans-serif; color:#333333;">
+                            <h1 style="margin:0 0 16px 0; font-size:22px; line-height:30px; color:#1f2d24;">
+                                Confirm your email address
+                            </h1>
+                            <p style="margin:0 0 16px 0; font-size:15px; line-height:24px;">
+                                Hello {{ user.first_name|default:user.get_username }},
+                            </p>
+                            <p style="margin:0 0 24px 0; font-size:15px; line-height:24px;">
+                                Thanks for signing up with {{ site_name }}. Enter the code below to activate your account:
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- Code box -->
+                    <tr>
+                        <td align="center" class="px" style="padding:0 48px;">
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td align="center" class="code" style="background-color:#eef8f1; border:2px dashed #119744; border-radius:6px; padding:18px 32px; font-family:'Courier New', Courier, monospace; font-size:36px; font-weight:bold; letter-spacing:10px; color:#119744;">
+                                        {{ code }}
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    {% if activation_url %}
+                    <!-- Button (only shown when an activation link is passed in) -->
+                    <tr>
+                        <td align="center" class="px" style="padding:28px 48px 0 48px;">
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td align="center" style="border-radius:6px; background-color:#119744;">
+                                        <a href="{{ activation_url }}" target="_blank" style="display:inline-block; padding:14px 34px; font-family:Arial, Helvetica, sans-serif; font-size:15px; font-weight:bold; color:#ffffff; text-decoration:none; border-radius:6px;">
+                                            Activate my account
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    {% endif %}
+
+                    <!-- Notes -->
+                    <tr>
+                        <td class="px" style="padding:28px 48px 40px 48px; font-family:Arial, Helvetica, sans-serif; color:#555555;">
+                            {% if expiry_minutes %}
+                            <p style="margin:0 0 12px 0; font-size:14px; line-height:22px;">
+                                This code expires in {{ expiry_minutes }} minutes.
+                            </p>
+                            {% endif %}
+                            <p style="margin:0 0 12px 0; font-size:14px; line-height:22px;">
+                                Never share this code with anyone. Our team will never ask you for it.
+                            </p>
+                            <p style="margin:0; font-size:14px; line-height:22px;">
+                                If you didn't create an account, you can safely ignore this email.
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td align="center" style="background-color:#f8faf9; border-top:1px solid #e5ebe7; padding:20px 24px; font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:18px; color:#8a958e;">
+                            &copy; {% now "Y" %} {{ site_name }}. All rights reserved.<br>
+                            This is an automated message, please do not reply.
+                        </td>
+                    </tr>
+
+                </table>
+
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

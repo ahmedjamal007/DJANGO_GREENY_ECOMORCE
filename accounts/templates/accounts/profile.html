@@ -1,0 +1,337 @@
+{% extends 'base.html' %}
+{% load static %}
+
+    {% block extra_css %}
+        {{ block.super }}
+        <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+        <style>
+            /* Keep any uploaded picture, whatever its size, in a fixed round frame. */
+            .profile-image a {
+                display: inline-block;
+                overflow: hidden;
+            }
+            .profile-image a img {
+                width: 80px;
+                height: 80px;
+                max-width: 100%;
+                object-fit: cover;
+                display: block;
+            }
+            /* The small avatars in the header and side menu: crop instead of stretch. */
+            .header-widget img,
+            .nav-user img {
+                object-fit: cover;
+            }
+        </style>
+    {% endblock %}
+
+    {% block content %}
+        <!--=====================================
+                    BANNER PART START
+        =======================================-->
+        <section class="inner-section single-banner" style="background: url(images/single-banner.jpg) no-repeat center;">
+            <div class="container">
+                <h2>my profile</h2>
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">profile</li>
+                </ol>
+            </div>
+        </section>
+        <!--=====================================
+                    BANNER PART END
+        =======================================-->
+
+
+        <!--=====================================
+                    PROFILE PART START
+        =======================================-->
+        <section class="inner-section profile-part">
+            <div class="container">
+                {% if messages %}
+                <div class="row">
+                    <div class="col-lg-12">
+                        {% for message in messages %}
+                        <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="account-card">
+                            <div class="account-title">
+                                <h4>Your Profile</h4>
+                                <button data-bs-toggle="modal" data-bs-target="#profile-edit">edit profile</button>
+                            </div>
+                            <div class="account-content">
+                                <div class="row">
+                                    <div class="col-lg-2">
+                                        <div class="profile-image">
+                                            <a href="{{ user_info.image.url }}" target="_blank"><img src="{{ user_info.image.url }}" alt="user"></a>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <div class="form-group">
+                                            <label class="form-label">name</label>
+                                            <input class="form-control" type="text" value="{{ user_info.user.username }}" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <div class="form-group">
+                                            <label class="form-label">Email</label>
+                                            <input class="form-control" type="email" value="{{ user_info.user.email }}" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2">
+                                        <div class="profile-btn">
+                                            <a href="{% url 'password_change' %}">change pass.</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="account-card">
+                            <div class="account-title">
+                                <h4>contact number</h4>
+                                <button data-bs-toggle="modal" data-bs-target="#contact-add">add contact</button>
+                            </div>
+                            <div class="account-content">
+                                <div class="row">
+                                    {% for number in user_numbers %}
+                                    <div class="col-md-6 col-lg-4">
+                                        <div class="profile-card contact{% if forloop.first %} active{% endif %}">
+                                            <h6>{{ number.get_number_type_display }}</h6>
+                                            <p>{{ number.number }}</p>
+                                            <ul>
+                                                <li><button class="edit icofont-edit" type="button" title="Edit This" data-bs-toggle="modal" data-bs-target="#contact-edit-{{ number.pk }}"></button></li>
+                                                <li>
+                                                    <form method="post" action="{% url 'accounts:contact-delete' number.pk %}" style="display:inline" onsubmit="return confirm('Remove this number?');">
+                                                        {% csrf_token %}
+                                                        <button class="trash icofont-ui-delete" type="submit" title="Remove This"></button>
+                                                    </form>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    {% empty %}
+                                    <div class="col-12">
+                                        <p>You have not added a contact number yet.</p>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="account-card">
+                            <div class="account-title">
+                                <h4>delivery address</h4>
+                                <button data-bs-toggle="modal" data-bs-target="#address-add">add address</button>
+                            </div>
+                            <div class="account-content">
+                                <div class="row">
+                                    {% for address in user_adderss %}
+                                    <div class="col-md-6 col-lg-4">
+                                        <div class="profile-card address{% if forloop.first %} active{% endif %}">
+                                            <h6>{{ address.get_Address_type_display }}</h6>
+                                            <p>{{ address.Address }}</p>
+                                            <ul class="user-action">
+                                                <li><button class="edit icofont-edit" type="button" title="Edit This" data-bs-toggle="modal" data-bs-target="#address-edit-{{ address.pk }}"></button></li>
+                                                <li>
+                                                    <form method="post" action="{% url 'accounts:address-delete' address.pk %}" style="display:inline" onsubmit="return confirm('Remove this address?');">
+                                                        {% csrf_token %}
+                                                        <button class="trash icofont-ui-delete" type="submit" title="Remove This"></button>
+                                                    </form>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    {% empty %}
+                                    <div class="col-12">
+                                        <p>You have not added a delivery address yet.</p>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--=====================================
+                    PROFILE PART END
+        =======================================-->
+
+
+        <!--=====================================
+                    MODAL ADD FORM START
+        =======================================-->
+        <!-- contact add form -->
+        <div class="modal fade" id="contact-add">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <button class="modal-close" data-bs-dismiss="modal"><i class="icofont-close"></i></button>
+                    <form class="modal-form" method="post" action="{% url 'accounts:contact-add' %}">
+                        {% csrf_token %}
+                        <div class="form-title">
+                            <h3>add new contact</h3>
+                        </div>
+                        {% for error in contact_form.non_field_errors %}<p class="text-danger">{{ error }}</p>{% endfor %}
+                        {% for field in contact_form %}
+                        <div class="form-group">
+                            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% for error in field.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
+                        </div>
+                        {% endfor %}
+                        <button class="form-btn" type="submit">save contact info</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- address add form -->
+        <div class="modal fade" id="address-add">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <button class="modal-close" data-bs-dismiss="modal"><i class="icofont-close"></i></button>
+                    <form class="modal-form" method="post" action="{% url 'accounts:address-add' %}">
+                        {% csrf_token %}
+                        <div class="form-title">
+                            <h3>add new address</h3>
+                        </div>
+                        {% for error in address_form.non_field_errors %}<p class="text-danger">{{ error }}</p>{% endfor %}
+                        {% for field in address_form %}
+                        <div class="form-group">
+                            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% for error in field.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
+                        </div>
+                        {% endfor %}
+                        <button class="form-btn" type="submit">save address info</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+
+        <!--=====================================
+                    MODAL ADD FORM END
+        =======================================-->
+
+
+        <!--=====================================
+                    MODAL EDIT FORM START
+        =======================================-->
+        <!-- profile edit form: username, email and profile picture -->
+        <div class="modal fade" id="profile-edit">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <button class="modal-close" data-bs-dismiss="modal"><i class="icofont-close"></i></button>
+                    <form class="modal-form" method="post" action="{% url 'accounts:profile-update' %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="form-title">
+                            <h3> profile info</h3>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="{{ image_form.image.id_for_label }}">profile image</label>
+                            {{ image_form.image }}
+                            <small>Leave empty to keep your current picture.</small>
+                            {% for error in image_form.image.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}
+                        </div>
+                        {% for error in form.non_field_errors %}<p class="text-danger">{{ error }}</p>{% endfor %}
+                        {% for field in form %}
+                        <div class="form-group">
+                            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% for error in field.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
+                        </div>
+                        {% endfor %}
+                        <button class="form-btn" type="submit">save profile info</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- contact edit forms: one per number -->
+        {% for number in user_numbers %}
+        <div class="modal fade" id="contact-edit-{{ number.pk }}">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <button class="modal-close" data-bs-dismiss="modal"><i class="icofont-close"></i></button>
+                    <form class="modal-form" method="post" action="{% url 'accounts:contact-edit' number.pk %}">
+                        {% csrf_token %}
+                        <div class="form-title">
+                            <h3>edit contact info</h3>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contact-type-{{ number.pk }}">type</label>
+                            <select class="form-select" name="number_type" id="contact-type-{{ number.pk }}">
+                                {% for value, label in info_types %}
+                                <option value="{{ value }}"{% if value == number.number_type %} selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contact-number-{{ number.pk }}">number</label>
+                            <input class="form-control" type="text" name="number" id="contact-number-{{ number.pk }}" value="{{ number.number }}" maxlength="20" required>
+                        </div>
+                        <button class="form-btn" type="submit">save contact info</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        <!-- address edit forms: one per address -->
+        {% for address in user_adderss %}
+        <div class="modal fade" id="address-edit-{{ address.pk }}">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <button class="modal-close" data-bs-dismiss="modal"><i class="icofont-close"></i></button>
+                    <form class="modal-form" method="post" action="{% url 'accounts:address-edit' address.pk %}">
+                        {% csrf_token %}
+                        <div class="form-title">
+                            <h3>edit address info</h3>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="address-type-{{ address.pk }}">type</label>
+                            <select class="form-select" name="Address_type" id="address-type-{{ address.pk }}">
+                                {% for value, label in info_types %}
+                                <option value="{{ value }}"{% if value == address.Address_type %} selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="address-text-{{ address.pk }}">address</label>
+                            <textarea class="form-control" name="Address" id="address-text-{{ address.pk }}" rows="3" maxlength="255" required>{{ address.Address }}</textarea>
+                        </div>
+                        <button class="form-btn" type="submit">save address info</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        <!--=====================================
+                    MODAL EDIT FORM END
+        =======================================-->
+
+        {% if open_modal %}
+        <!-- A form came back with errors: reopen its modal so the user sees them. -->
+        <script>
+            window.addEventListener('load', function () {
+                var el = document.getElementById('{{ open_modal|escapejs }}');
+                if (el && window.bootstrap && bootstrap.Modal) {
+                    new bootstrap.Modal(el).show();
+                }
+            });
+        </script>
+        {% endif %}
+
+{% endblock %}

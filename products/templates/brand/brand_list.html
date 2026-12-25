@@ -6,6 +6,22 @@
 
    {% block content %}
         <!--=====================================
+                    BANNER PART START
+        =======================================-->
+        <section class="inner-section single-banner" style="background: url({% static 'images/single-banner.jpg' %}) no-repeat center;">
+            <div class="container">
+                <h2>brand list</h2>
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'home:home' %}">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">brand-list</li>
+                </ol>
+            </div>
+        </section>
+        <!--=====================================
+                    BANNER PART END
+        =======================================-->
+
+        <!--=====================================
                     BRAND LIST PART START
         =======================================-->
         <section class="inner-section">

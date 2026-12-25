@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% load static %}
+    {% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/all-category.css' %}">
+    {% endblock %}
+    {% block content %}
+        <!--=====================================
+                    BANNER PART START
+        =======================================-->
+        <section class="inner-section single-banner" style="background: url({% static 'images/single-banner.jpg' %}) no-repeat center;">
+            <div class="container">
+                <h2>all category</h2>
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">all-category</li>
+                </ol>
+            </div>
+        </section>
+        <!--=====================================
+                    BANNER PART END
+        =======================================-->
+
+
+        <!--=====================================
+                    CATEGORY PART START
+        =======================================-->
+        <section class="inner-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="top-filter">
+                            <form class="filter-show" method="get">
+                                <label class="filter-label" for="per-page">Show :</label>
+                                <select id="per-page" name="per_page" class="form-select filter-select" onchange="this.form.submit()">
+                                    {% for option in per_page_options %}
+                                    <option value="{{ option }}" {% if option == per_page %}selected{% endif %}>{{ option }}</option>
+                                    {% endfor %}
+                                </select>
+                            </form>
+                            <div class="filter-short">
+                                <label class="filter-label">Short by :</label>
+                                <select class="form-select filter-select">
+                                    <option selected>default</option>
+                                    <option value="3">trending</option>
+                                    <option value="1">featured</option>
+                                    <option value="2">recommend</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 justify-content-center">
+                    {% for category in categories %}
+                    <div class="col">
+                        <div class="category-wrap">
+                            <div class="category-media">
+                                <img src="{{ category.img.url }}" alt="{{ category.name }}">
+                                <div class="category-overlay">
+                                    <a href="shop-3column.html"><i class="fas fa-link"></i></a>
+                                </div>
+                            </div>
+                            <div class="category-meta">
+                                <h4>{{ category.name }}</h4>
+                                <p>({{ category.product_count }} items)</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% if is_paginated %}
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="bottom-paginate">
+                            <p class="page-info">Showing {{ page_obj.start_index }}-{{ page_obj.end_index }} of {{ paginator.count }} Results</p>
+                            <ul class="pagination">
+                                <li class="page-item">
+                                    {% if page_obj.has_previous %}
+                                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}&per_page={{ per_page }}" aria-label="Previous">
+                                        <i class="fas fa-long-arrow-alt-left"></i>
+                                    </a>
+                                    {% else %}
+                                    <span class="page-link disabled" aria-disabled="true">
+                                        <i class="fas fa-long-arrow-alt-left"></i>
+                                    </span>
+                                    {% endif %}
+                                </li>
+                                {% for num in page_range %}
+                                    {% if num == page_obj.number %}
+                                    <li class="page-item"><a class="page-link active" href="?page={{ num }}&per_page={{ per_page }}" aria-current="page">{{ num }}</a></li>
+                                    {% elif num == paginator.ELLIPSIS %}
+                                    <li class="page-item">{{ num }}</li>
+                                    {% else %}
+                                    <li class="page-item"><a class="page-link" href="?page={{ num }}&per_page={{ per_page }}">{{ num }}</a></li>
+                                    {% endif %}
+                                {% endfor %}
+                                <li class="page-item">
+                                    {% if page_obj.has_next %}
+                                    <a class="page-link" href="?page={{ page_obj.next_page_number }}&per_page={{ per_page }}" aria-label="Next">
+                                        <i class="fas fa-long-arrow-alt-right"></i>
+                                    </a>
+                                    {% else %}
+                                    <span class="page-link disabled" aria-disabled="true">
+                                        <i class="fas fa-long-arrow-alt-right"></i>
+                                    </span>
+                                    {% endif %}
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </section>
+        <!--=====================================
+                    CATEGORY PART END
+        =======================================-->
+
+
+        <!--=====================================
+                    NEWSLETTER PART START
+        =======================================-->
+        <section class="news-part" style="background: url({% static 'images/newsletter.jpg' %}) no-repeat center;">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-5 col-lg-6 col-xl-7">
+                        <div class="news-text">
+                            <h2>Get 20% Discount for Subscriber</h2>
+                            <p>Lorem ipsum dolor consectetur adipisicing accusantium</p>
+                        </div>
+                    </div>
+                    <div class="col-md-7 col-lg-6 col-xl-5">
+                        <form class="news-form">
+                            <input type="text" placeholder="Enter Your Email Address">
+                            <button><span><i class="icofont-ui-email"></i>Subscribe</span></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--=====================================
+                    NEWSLETTER PART END
+        =======================================-->
+
+        {% endblock %}

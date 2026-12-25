@@ -1,0 +1,75 @@
+    {% extends 'auth_base.html' %}
+    {% block auth_content %}
+        <!--=====================================
+                    ACTIVATION CODE PART START
+        =======================================-->
+        <section class="user-form-part">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-sm-10 col-md-12 col-lg-12 col-xl-10">
+                        <div class="user-form-logo">
+                            <a href="/"><img src="{{company_info.logo.url}}" alt="logo"></a>
+                        </div>
+                        <div class="user-form-card">
+                            <div class="user-form-title">
+                                <h2>Activate Your Account</h2>
+                                <p>
+                                    We sent an activation code to
+                                    {% if email %}<strong>{{ email }}</strong>{% else %}your email{% endif %}.
+                                    Enter it below to continue.
+                                </p>
+                            </div>
+                            <div class="user-form-group">
+
+                                {% if messages %}
+                                    {% for message in messages %}
+                                        <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-{{ message.tags }}{% endif %}" role="alert">
+                                            {{ message }}
+                                        </div>
+                                    {% endfor %}
+                                {% endif %}
+
+                                {% for error in form.code.errors %}
+                                    <div class="alert alert-danger" role="alert">{{ error }}</div>
+                                {% endfor %}
+
+                                <form class="user-form" method="post">
+                                    {% csrf_token %}
+                                    <div class="form-group">
+                                        <input type="text"
+                                               class="form-control text-center"
+                                               name="code"
+                                               placeholder="Enter activation code"
+                                               inputmode="numeric"
+                                               pattern="[0-9]*"
+                                               maxlength="8"
+                                               autocomplete="one-time-code"
+                                               autofocus
+                                               required
+                                               style="font-size:22px; letter-spacing:8px; font-weight:bold;">
+                                    </div>
+                                    <div class="form-button">
+                                        <button type="submit">activate</button>
+                                    </div>
+                                </form>
+                                <form method="post" action="{% url 'accounts:resend-code' username %}" class="text-center mt-3">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-link p-0">Didn't get it? Send a new code</button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="user-form-remind">
+                            <p>Didn't receive the code? Check your spam folder first. Already activated? <a href="{% url 'login' %}">login here</a></p>
+                        </div>
+                        <div class="user-form-footer">
+                            <p>Greeny | &COPY; Copyright by <a href="#">Mironcoder</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--=====================================
+                    ACTIVATION CODE PART END
+        =======================================-->
+
+{% endblock %}

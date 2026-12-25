@@ -7,8 +7,9 @@ class EmaillBackend(ModelBackend):
         try:
             user = User.objects.get(
                 Q(username__iexact=username) |
-                Q(email__iexact=username)
+                Q(email__iexact=username) 
             )
+             
         except User.DoesNotExist:
             pass
 

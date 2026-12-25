@@ -1,0 +1,15 @@
+{% autoescape off %}Hello {{ user.first_name|default:user.get_username }},
+
+Thanks for signing up with {{ site_name }}.
+
+Your activation code is: {{ code }}
+{% if activation_url %}
+Or activate your account with this link:
+{{ activation_url }}
+{% endif %}{% if expiry_minutes %}
+This code expires in {{ expiry_minutes }} minutes.
+{% endif %}
+Never share this code with anyone. If you didn't create an account, you can safely ignore this email.
+
+The {{ site_name }} team
+{% endautoescape %}

@@ -1,0 +1,37 @@
+    {% extends 'auth_base.html' %}
+    {% block auth_content %}
+        <section class="user-form-part">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-sm-10 col-md-12 col-lg-12 col-xl-10">
+                        <div class="user-form-logo">
+                            <a href="/"><img src="{{company_info.logo.url}}" alt="logo"></a>
+                        </div>
+                        <div class="user-form-card">
+                            <div class="user-form-title">
+                                <h2>Activate Your Account</h2>
+                                <p>Enter the email you signed up with to continue activating your account.</p>
+                            </div>
+                            <div class="user-form-group">
+                                {% for error in form.email.errors %}
+                                    <div class="alert alert-danger" role="alert">{{ error }}</div>
+                                {% endfor %}
+                                <form class="user-form" method="post">
+                                    {% csrf_token %}
+                                    <div class="form-group">
+                                        <input type="email" class="form-control" name="email" placeholder="Enter your email" value="{{ form.email.value|default:'' }}" required autofocus>
+                                    </div>
+                                    <div class="form-button">
+                                        <button type="submit">continue</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="user-form-remind">
+                            <p>Already activated? <a href="{% url 'login' %}">login here</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+{% endblock %}
