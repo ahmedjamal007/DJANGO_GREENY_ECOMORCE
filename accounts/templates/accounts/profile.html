@@ -5,7 +5,6 @@
         {{ block.super }}
         <link rel="stylesheet" href="{% static 'css/profile.css' %}">
         <style>
-            /* Keep any uploaded picture, whatever its size, in a fixed round frame. */
             .profile-image a {
                 display: inline-block;
                 overflow: hidden;
@@ -17,7 +16,6 @@
                 object-fit: cover;
                 display: block;
             }
-            /* The small avatars in the header and side menu: crop instead of stretch. */
             .header-widget img,
             .nav-user img {
                 object-fit: cover;
@@ -196,7 +194,6 @@
             </div>
         </div>
 
-        <!-- address add form -->
         <div class="modal fade" id="address-add">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
@@ -229,7 +226,6 @@
         <!--=====================================
                     MODAL EDIT FORM START
         =======================================-->
-        <!-- profile edit form: username, email and profile picture -->
         <div class="modal fade" id="profile-edit">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
@@ -259,7 +255,6 @@
             </div>
         </div>
 
-        <!-- contact edit forms: one per number -->
         {% for number in user_numbers %}
         <div class="modal fade" id="contact-edit-{{ number.pk }}">
             <div class="modal-dialog modal-dialog-centered">
@@ -289,7 +284,6 @@
         </div>
         {% endfor %}
 
-        <!-- address edit forms: one per address -->
         {% for address in user_adderss %}
         <div class="modal fade" id="address-edit-{{ address.pk }}">
             <div class="modal-dialog modal-dialog-centered">
@@ -323,7 +317,6 @@
         =======================================-->
 
         {% if open_modal %}
-        <!-- A form came back with errors: reopen its modal so the user sees them. -->
         <script>
             window.addEventListener('load', function () {
                 var el = document.getElementById('{{ open_modal|escapejs }}');

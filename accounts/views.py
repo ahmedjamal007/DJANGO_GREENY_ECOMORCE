@@ -54,9 +54,7 @@ def signup(request):
     if request.method == "POST":
         form = UserSginUp(request.POST)
         if form.is_valid():
-            user = form.save(commit=False)
-            user.is_active = False          
-            user.save()                     
+            user = form.save()                
             profile = Profie.objects.get(user=user)
             if send_activation_email(user, profile.code):
                 messages.success(request, f"We sent an activation code to {user.email}.")
@@ -162,11 +160,8 @@ def form_errors_text(form):
 @login_required
 @require_POST
 def update_profile(request):
-    """Change the username, the email and (optionally) the profile picture."""
     profile = get_user_profile(request.user)
     old_image = profile.image.name
-    # Bind to a fresh copy of the user: a failed form changes its instance, and
-    # request.user must keep the real values for the rest of the page.
     user_form = UserInfoFrom(request.POST, instance=User.objects.get(pk=request.user.pk))
     image_form = ProfileImageForm(request.POST, request.FILES, instance=profile)
 
@@ -190,9 +185,6 @@ def update_profile(request):
     return redirect('accounts:profile')
 
 
-# ---------------------------------------------------------------------------
-# Contact numbers and delivery addresses
-# ---------------------------------------------------------------------------
 
 def add_item(request, form_class, form_key, modal_id, label):
     form = form_class(request.POST)
@@ -206,7 +198,6 @@ def add_item(request, form_class, form_key, modal_id, label):
 
 
 def edit_item(request, model, pk, form_class, label):
-    # Filtering on the owner means users can only touch their own records.
     item = get_object_or_404(model, pk=pk, profile__user=request.user)
     form = form_class(request.POST, instance=item)
     if form.is_valid():

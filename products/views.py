@@ -28,6 +28,7 @@ class ProductDetailView(DetailView):
         context['productimages'] = ProductImage.objects.filter(product=product)
         context['product_specifications'] = ProductSpecifications.objects.filter(product=product).first()
         context['product_reviews'] = ProductReview.objects.filter(product=product)
+        return context
 
 
 class BrandListView(ListView):
