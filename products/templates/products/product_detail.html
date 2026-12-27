@@ -44,11 +44,11 @@
                             <div class="col-md-6 col-lg-6">
                                 <div class="view-details">
                                     <h3 class="view-name">
-                                        <a href="#">{{ myproduct.name }}</a>
+                                        <a href="#">{{ product.name }}</a>
                                     </h3>
                                     <div class="view-meta">
-                                        <p>SKU:<span>5</span></p>
-                                        <p>BRAND:<a href="#">radhuni</a></p>
+                                        <p>SKU:<span>{{product.sku}}</span></p>
+                                        <p>BRAND:<a href="#">{{product.brand.name}}</a></p>
                                     </div>
                                     <div class="view-rating">
                                         <i class="active icofont-star"></i>
@@ -81,15 +81,12 @@
                                         </ul>
                                     </div>
                                     <div class="view-add-group">
+                                        <form action="{% url 'orders:add_to_cart' %}" method="post">
+                                            {% csrf_token %}
                                         <button class="product-add" title="Add to Cart">
-                                            <i class="fas fa-shopping-basket"></i>
                                             <span>add to cart</span>
                                         </button>
-                                        <div class="product-action">
-                                            <button class="action-minus" title="Quantity Minus"><i class="icofont-minus"></i></button>
-                                            <input class="action-input" title="Quantity Number" type="text" name="quantity" value="1">
-                                            <button class="action-plus" title="Quantity Plus"><i class="icofont-plus"></i></button>
-                                        </div>
+                                        </form>
                                     </div>
                                     <div class="view-action-group">
                                         <a class="view-wish wish" href="#" title="Add Your Wishlist">
@@ -316,14 +313,17 @@
                                 </ul>
                             </div>
                             <div class="details-add-group">
+                                <form action="{% url 'orders:add_to_cart' %}" method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="proudct" value="{{product.id}}">
+                                <input type="text" name="qt" value=1>
                                 <button class="product-add" title="Add to Cart">
                                     <i class="fas fa-shopping-basket"></i>
                                     <span>add to cart</span>
                                 </button>
+                                </form>
+
                                 <div class="product-action">
-                                    <button class="action-minus" title="Quantity Minus"><i class="icofont-minus"></i></button>
-                                    <input class="action-input" title="Quantity Number" type="text" name="quantity" value="1">
-                                    <button class="action-plus" title="Quantity Plus"><i class="icofont-plus"></i></button>
                                 </div>
                             </div>
                             <div class="details-action-group">
