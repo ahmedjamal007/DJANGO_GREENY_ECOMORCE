@@ -67,7 +67,11 @@ class Product(models.Model):
         except ZeroDivisionError:
             return 'this proudct dont have any rating'
 
-
+    def get_related_products(self):
+        return Product.objects.filter(
+            brand=self.brand,
+            category=self.category
+        ).exclude(id=self.id)[:4]
 
     def save(self, *args, **kwargs):
         if self.cost_price is None and self.price is not None:

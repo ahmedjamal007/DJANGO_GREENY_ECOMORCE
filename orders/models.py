@@ -18,16 +18,16 @@ ORDER_STATUS = (
 class Cart(models.Model):
     code = models.CharField(max_length=10,unique=True,default=generate_code(10))
     user = models.ForeignKey(User,related_name='user_cart',on_delete=models.CASCADE)
-    status = models.CharField(_('cart_status'),choices=CART_STATUS,max_length=10)
+    status = models.CharField(_('cart_status'),choices=CART_STATUS,max_length=10,default='inprogerss')
 
     def __str__(self):
         return self.code
     
 class CartDetail(models.Model):
     cart = models.ForeignKey(Cart,related_name='cart_detail',on_delete=models.CASCADE)
-    proudcts = models.ForeignKey(Product,related_name='cart_proudcts',on_delete=models.CASCADE)
-    quantity = models.IntegerField()
-    total = models.FloatField()
+    proudct = models.ForeignKey(Product,related_name='cart_proudcts',on_delete=models.CASCADE)
+    quantity = models.IntegerField(null=True,blank=True)
+    total = models.FloatField(null= True , blank=True)
 
     def __str__(self):
         return str(self.cart)
