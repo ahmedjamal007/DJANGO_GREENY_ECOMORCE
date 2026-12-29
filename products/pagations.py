@@ -4,7 +4,6 @@ from rest_framework.response import Response
 
 class ProductsPagination(PageNumberPagination):
     page_size = 12
-    # lets the client choose the size, e.g. ?page=2&page_size=24
     page_size_query_param = 'page_size'
     max_page_size = 100
 
