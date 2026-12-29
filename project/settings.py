@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'social_links_field',
     "debug_toolbar",
     "rest_framework",
+    "django_filters",
 
 
 ]

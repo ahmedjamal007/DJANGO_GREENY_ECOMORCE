@@ -3,10 +3,14 @@ from .serializers import ProudctListSerializers , ProductDetailSerializer , Bran
 from .models import Product , Brand , Category
 from rest_framework.response import Response
 from rest_framework.generics import ListAPIView , RetrieveAPIView
+from django_filters.rest_framework import DjangoFilterBackend
+from .filters import ProductsFilter
 
 class ProudctListAPI(ListAPIView):
     queryset = Product.objects.all()
     serializer_class = ProudctListSerializers
+    filter_backends = [DjangoFilterBackend]
+    filterset_class = ProductsFilter
 
 
 class ProudctDetailAPI(RetrieveAPIView):
