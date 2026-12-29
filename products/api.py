@@ -5,12 +5,14 @@ from rest_framework.response import Response
 from rest_framework.generics import ListAPIView , RetrieveAPIView
 from django_filters.rest_framework import DjangoFilterBackend
 from .filters import ProductsFilter
+from .pagations import ProductsPagination
 
 class ProudctListAPI(ListAPIView):
-    queryset = Product.objects.all()
+    queryset = Product.objects.order_by('id')
     serializer_class = ProudctListSerializers
     filter_backends = [DjangoFilterBackend]
     filterset_class = ProductsFilter
+    pagination_class = ProductsPagination
 
 
 class ProudctDetailAPI(RetrieveAPIView):

@@ -61,11 +61,16 @@ class Product(models.Model):
         try:
             proudct_reviews = self.Product_reviews.all()
             rate_sum = 0
-            for _ in proudct_reviews:
-                rate_sum += proudct_reviews.rating
+            for review in proudct_reviews:
+                rate_sum += review.rating
             return rate_sum/len(proudct_reviews)
         except ZeroDivisionError:
             return 'this proudct dont have any rating'
+
+    def product_get_img(self):
+        """Return the first picture in ProductImage for this product, or None."""
+        first_image = self.images.order_by('pk').first()
+        return first_image.image if first_image else None
 
     def get_related_products(self):
         return Product.objects.filter(

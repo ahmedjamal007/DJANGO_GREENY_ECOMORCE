@@ -54,12 +54,12 @@ class BrandDetailSerializer(serializers.ModelSerializer):
 class BrandListSerializer(serializers.ModelSerializer):
     class Meta:
         model = Brand
-        fields = ['name','img']
+        fields = ['id','name','img']
 
 class CatgoryListSerializer(serializers.ModelSerializer):
     class Meta:
         model = Category
-        fields = ['name','img']
+        fields = ['id','name','img']
 
 class CategoryDetailSerializer(serializers.ModelSerializer):
     catgory_proudcts = RelatedProductSerializer(
