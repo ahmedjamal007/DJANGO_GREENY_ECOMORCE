@@ -1,44 +1,29 @@
 import logging
 
-from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
-from django.core.mail import send_mail
 from django.db import transaction
 from django.shortcuts import render, redirect, get_object_or_404
-from django.template.loader import render_to_string
 from django.views.decorators.http import require_POST
+from kombu.exceptions import OperationalError
 
-from settings.models import CompanyInfo
+from products.tasks import send_activation_email
 from .froms import (
     UserInfoFrom, ProfileImageForm, ContactNumbersFrom, DeliveryAddressFrom,
     UserSginUp, CodeActiveForm, ResendCodeForm,
 )
-from .models import Profie, Contact_Numbers, Delivery_Address, ACTIVATION_CODE_MINUTES, INFO_TYPES
+from .models import Profie, Contact_Numbers, Delivery_Address, INFO_TYPES
 
 logger = logging.getLogger(__name__)
 
 
-def send_activation_email(user, code):
-    company = CompanyInfo.objects.last()
-    context = {
-        "user": user,
-        "code": code,
-        "site_name": company.name if company else "Our store",
-        "expiry_minutes": ACTIVATION_CODE_MINUTES,
-    }
+def queue_activation_email(user, code):
     try:
-        send_mail(
-            subject="Your activation code",
-            message=render_to_string("accounts/emails/activation_email.txt", context),
-            html_message=render_to_string("accounts/emails/activation_email.html", context),
-            from_email=settings.EMAIL_HOST_USER,
-            recipient_list=[user.email],
-        )
-    except Exception:
-        logger.exception("Could not send activation email to user %s", user.pk)
+        send_activation_email.delay(user.pk, code)
+    except OperationalError:
+        logger.exception("Could not queue activation email for user %s", user.pk)
         return False
     return True
 
@@ -56,7 +41,7 @@ def signup(request):
         if form.is_valid():
             user = form.save()                
             profile = Profie.objects.get(user=user)
-            if send_activation_email(user, profile.code):
+            if queue_activation_email(user, profile.code):
                 messages.success(request, f"We sent an activation code to {user.email}.")
             else:
                 messages.error(request, "Your account was created but we could not send the email. Use “resend code”.")
@@ -96,7 +81,7 @@ def resend_code(request, username):
     profile = get_pending_profile(username)
     if not profile.can_resend():
         messages.error(request, "Please wait a minute before asking for a new code.")
-    elif send_activation_email(profile.user, profile.new_code()):
+    elif queue_activation_email(profile.user, profile.new_code()):
         messages.success(request, f"A new code was sent to {profile.user.email}.")
     else:
         messages.error(request, "We could not send the email. Please try again later.")
