@@ -14,13 +14,10 @@ class ProductsFilter(filters.FilterSet):
     price_min = filters.NumberFilter(field_name='price', lookup_expr='gte')
     price_max = filters.NumberFilter(field_name='price', lookup_expr='lte')
 
-    # products whose average review rating is at least this value
     rating = filters.NumberFilter(method='filter_rating')
 
-    # products that have any of the given tags
     tags = CharInFilter(field_name='tags__name', lookup_expr='in', distinct=True)
 
-    # repeat the param to select more than one, e.g. ?brand=1&brand=2
     brand = filters.ModelMultipleChoiceFilter(queryset=Brand.objects.all())
     category = filters.ModelMultipleChoiceFilter(queryset=Category.objects.all())
 

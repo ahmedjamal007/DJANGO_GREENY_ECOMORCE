@@ -164,15 +164,12 @@ def update_profile(request):
     old_image = profile.image.name
     user_form = UserInfoFrom(request.POST, instance=User.objects.get(pk=request.user.pk))
     image_form = ProfileImageForm(request.POST, request.FILES, instance=profile)
-
     if not (user_form.is_valid() and image_form.is_valid()):
         return render_profile(request, open_modal='profile-edit', form=user_form, image_form=image_form)
-
     with transaction.atomic():
         user_form.save()
         if request.FILES.get('image'):
             image_form.save()
-
     new_image = profile.image.name
     default_image = Profie._meta.get_field('image').default
     if old_image and old_image != new_image and old_image != default_image:
